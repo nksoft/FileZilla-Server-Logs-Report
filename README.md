@@ -1,8 +1,8 @@
 # FileZilla Server Log Analyzer
 
-A single-file PowerShell script (`fzlog-downloads.ps1`) that reads
+A single file PowerShell script (`fzlog-downloads.ps1`) that reads
 **FileZilla Server 1.12.x** log files and tells you **who downloaded what,
-when** — reported by login name, not IP — plus login activity (successful and
+when** reported by login name, not IP plus login activity (successful and
 failed) grouped into sections.
 
 - Downloads are counted **only when the transfer completed** (`226` response).
@@ -40,7 +40,7 @@ the filters.
 ## Output (default = sectioned summary)
 
 ```
-FileZilla report - 'D:\fzs\logs' - 31 log file(s), days 2025-01-01 to 2025-01-31, times local (log is UTC)
+FileZilla Server Logs Report - 'D:\fzs\logs' - 31 log file(s), days 2025-01-01 to 2025-01-31, times local (log is UTC)
 
 [DOWNLOADS] 6 successful download(s)
   User userA:
@@ -72,7 +72,7 @@ day; login entries are sorted by count descending, ties by name.
 
 ## Colours
 
-Console output is colour-coded (works in Windows PowerShell 5.1, PowerShell
+Console output is colour coded (works in Windows PowerShell 5.1, PowerShell
 7+, Windows Terminal, and most classic consoles):
 
 - header line and `== day ==` headings: cyan
@@ -94,7 +94,7 @@ when piping into `Select-String`, log files, or narrow terminals.
 - Login names appear in the log only after a successful login; download
   events from unauthenticated sessions show as `(unauthenticated)`.
 - Session numbers restart per log file. A new session number means a new
-  client connection — repeated downloads of the same file on one day are
+  client connection, repeated downloads of the same file on one day are
   separate connections, not one resumed transfer.
 - The CSV export mirrors the report: every filtered event, downloads (OK and
   failed) plus successful/failed login events, with a `type` column and
